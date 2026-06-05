@@ -222,59 +222,6 @@
                     </div>
                 </div>
 
-                <!-- Screen 2: Verify OTP (8 Digits) -->
-                <div id="otp-screen" class="auth-screen">
-                    <div class="otp-header" style="text-align: center; margin-bottom: 2rem;">
-                        <div class="otp-icon" style="font-size: 3rem; color: var(--text-primary); margin-bottom: 1rem;">
-                            <i class="fa-regular fa-envelope"></i>
-                        </div>
-                        <h2 style="font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">Verify Your Account</h2>
-                        <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">
-                            We sent an 8-digit confirmation code to <br><strong style="color: var(--text-primary); font-weight: 600;" id="display-email">your email</strong>.
-                        </p>
-                    </div>
-                    <form id="otp-form">
-                        <div class="form-group">
-                            <label>Verification Code</label>
-                            <!-- Grid of 8 inputs for the 8-digit code -->
-                            <div class="otp-grid" id="otp-grid">
-                                <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]" required autocomplete="off">
-                                <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]" required autocomplete="off">
-                                <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]" required autocomplete="off">
-                                <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]" required autocomplete="off">
-                                <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]" required autocomplete="off">
-                                <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]" required autocomplete="off">
-                                <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]" required autocomplete="off">
-                                <input type="text" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]" required autocomplete="off">
-                            </div>
-                        </div>
-                        
-                        <button type="submit" id="verify-otp-btn" class="btn" disabled>
-                            <span>Verify & Continue</span>
-                            <div class="spinner" id="verify-otp-spinner"></div>
-                        </button>
-                        
-                        <button type="button" id="back-btn" class="btn btn-secondary">
-                            <i class="fa-solid fa-arrow-left"></i> Change Email
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Screen 3: Verification Success -->
-                <div id="success-screen" class="auth-screen" style="text-align: center;">
-                    <div style="font-size: 3.5rem; color: var(--success); margin-bottom: 20px;">
-                        <i class="fa-regular fa-circle-check"></i>
-                    </div>
-                    <h2 style="font-size: 1.6rem; margin-bottom: 10px;">Verified Successfully!</h2>
-                    <p style="color: var(--text-secondary); margin-bottom: 30px; font-size: 0.95rem;">
-                        Your account is verified. Let's customize your profile and get you job-ready.
-                    </p>
-                    <button type="button" id="continue-btn" class="btn">
-                        <span>Continue Setup</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-
             </div>
         </div>
     </main>

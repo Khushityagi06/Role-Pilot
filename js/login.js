@@ -292,7 +292,7 @@ async function checkUserStatus() {
         try {
             const { data, error } = await db
                 .from('profiles')
-                .select('id')
+                .select('id, target_role')
                 .eq('email', email.toLowerCase())
                 .maybeSingle();
 
@@ -304,6 +304,17 @@ async function checkUserStatus() {
             }
 
             const exists = !!data;
+            
+            if (exists && data.target_role === 'Recruiter') {
+                if (authError) {
+                    authError.innerHTML = 'This email is registered as a Recruiter.<br>Please use the Recruiter portal.';
+                    authError.style.display = 'block';
+                }
+                emailInput.classList.add('error');
+                resetToSignIn();
+                return null;
+            }
+            
             updateFormLayout(!exists);
 
         } catch (err) {
@@ -635,6 +646,11 @@ loginForm.addEventListener('submit', async (e) => {
                     .select('username, avatar_url, target_role, experience_level')
                     .eq('id', user.id)
                     .maybeSingle();
+
+                if (profile && profile.target_role === 'Recruiter') {
+                    await db.auth.signOut();
+                    throw new Error("This email is registered as a Recruiter. Please use the Recruiter portal.");
+                }
 
                 if (profile && profile.username && profile.avatar_url && profile.target_role && profile.experience_level) {
                     window.location.href = 'dashboard.html';

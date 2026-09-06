@@ -1310,7 +1310,7 @@
     <section class="cockpit-mission-header">
       <div class="mission-meta">
         <div class="mission-badge-group">
-          <span class="arch-badge"><i class="fa-solid fa-microchip"></i> ECHO-SPHERE NOVA-3 ARCHITECTURE</span>
+          <span class="arch-badge"><i class="fa-solid fa-microchip"></i> ENTERPRISE VOICE AI ARCHITECTURE</span>
           <span class="engine-spec-badge"><i class="fa-solid fa-bolt"></i> 160ms VAD • Gemini 2.5 • MiniMax HD</span>
         </div>
         <h1 class="mission-title">Adaptive Voice <span>Onboarding Cockpit</span></h1>
@@ -1592,8 +1592,8 @@
   <script type="module">
     import { getSupabaseClient } from './js/supabase-client.js';
 
-    // ─── STATE ────────────────────────────────────────────────────────────
-    const BACKEND_URL       = 'http://localhost:3000';
+    // Dynamic origin resolution: unified deployment uses relative paths, local split dev uses port 3000
+    const BACKEND_URL       = (window.location.port === '3000' || !window.location.port) ? '' : 'http://localhost:3000';
     const SETUP_AGENT_API   = `${BACKEND_URL}/api/invite-setup-agent`;
     const PARSE_STATE_API   = `${BACKEND_URL}/api/parse-onboarding-state`;
     const RESOLVE_TRACK_API = `${BACKEND_URL}/api/resolve-track`;
@@ -2587,7 +2587,8 @@
       });
 
       setTimeout(() => {
-        window.location.href = `${BACKEND_URL}?${queryParams.toString()}`;
+        const interviewBase = (window.location.port === '3000' || !window.location.port) ? '/interview' : 'http://localhost:3000/interview';
+        window.location.href = `${interviewBase}?${queryParams.toString()}`;
       }, 600);
     };
 
